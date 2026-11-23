@@ -111,8 +111,8 @@ Example:
         <Table headers={["Collection", "Scope", "Entries"]} rows={[
           ["Adobe-Japan1", "Japanese typography (AJ1 CID)", "~14,700"],
           ["Moji_Joho", "Japanese government character info", "~11,000"],
-          ["Hanyo-Denshi", "Japanese administrative systems", "~11,000"],
-          ["KRName", "Korean personal name variants", "~2,200"],
+          ["Hanyo-Denshi", "Japanese administrative systems", "~13,000"],
+          ["KRName", "Korean personal name variants", "36"],
         ]} />
         <p className="mt-3"><strong>Adobe-Japan1</strong> is the most widely supported collection. It maps IVS sequences to specific CID (Character ID) numbers in the Adobe-Japan1-7 character collection, which professional Japanese fonts implement. A font that supports Adobe-Japan1 IVS can render thousands of glyph variants.</p>
         <p className="mt-3"><strong>Moji_Joho</strong> (文字情報) is maintained by Japan&apos;s Information-technology Promotion Agency (IPA) and focuses on character variants used in official government documents and the family register system (戸籍).</p>
@@ -136,21 +136,21 @@ Example:
         <div className="mt-4"><TryItButton text={"辻\u{E0100}辻"}>Compare 辻 variants</TryItButton></div>
       </Section>
 
-      <Section title='The Record Holder: 邉 and Its 47 Variants'>
-        <p>The character 邉 (U+9089) holds the record for the most registered IVS sequences. It has approximately 47 variant forms in the Moji_Joho collection, reflecting the many ways this character has been written in Japanese family registers over the centuries.</p>
-        <p className="mt-3">The surname 渡邉 (Watanabe) is notorious in Japan for having dozens of variant spellings. Municipal offices maintaining family registers need to faithfully reproduce the exact variant used in each family&apos;s records, which is why the Moji_Joho collection registers so many forms.</p>
-        <Table headers={["Character", "IVS variants (Moji_Joho)", "Typical use"]} rows={[
-          ["邉 U+9089", "~47", "渡邉 surname variants"],
-          ["邊 U+908A", "~30", "渡邊 surname variants"],
-          ["辺 U+8FBA", "~10", "渡辺 surname variants"],
-          ["葛 U+845B", "~8", "Place names (葛飾 etc.)"],
+      <Section title='The Record Holder: 邉 and Its 32 Variants'>
+        <p>The character 邉 (U+9089) holds the record for the most registered IVS sequences. It has 32 distinct variation selectors (U+E0100 through U+E011F), registered as 47 sequences across three collections: 15 in Adobe-Japan1, 16 in Hanyo-Denshi and 16 in Moji_Joho (the last two share the same selectors). This reflects the many ways this character has been written in Japanese family registers over the centuries.</p>
+        <p className="mt-3">The surname 渡邉 (Watanabe) is notorious in Japan for having dozens of variant spellings. Municipal offices maintaining family registers need to faithfully reproduce the exact variant used in each family&apos;s records, which is why the Hanyo-Denshi and Moji_Joho collections register so many forms.</p>
+        <Table headers={["Character", "IVS selectors (all collections)", "Typical use"]} rows={[
+          ["邉 U+9089", "32", "渡邉 surname variants"],
+          ["邊 U+908A", "21", "渡邊 surname variants"],
+          ["辺 U+8FBA", "3", "渡辺 surname variants"],
+          ["葛 U+845B", "10", "Place names (葛飾 etc.)"],
         ]} />
         <p className="mt-3">This is a case where IVS is essential: without it, government systems could not accurately record the legally distinct name variants that Japanese law requires preserving.</p>
         <CodeBlock>{`// The 邉 character with different IVS:
 "邉"                    // Default glyph
 "邉\\u{E0100}"          // Variant 1 (VS17)
 "邉\\u{E0101}"          // Variant 2 (VS18)
-// ... up to ~47 registered variants
+// ... up to VS48 (U+E011F), 32 selectors in all
 
 // Each is one grapheme cluster:
 const seg = new Intl.Segmenter();
@@ -210,8 +210,8 @@ function Ja() {
         <Table headers={["コレクション", "範囲", "エントリ数"]} rows={[
           ["Adobe-Japan1", "日本語タイポグラフィ（AJ1 CID）", "約14,700"],
           ["Moji_Joho", "日本政府の文字情報", "約11,000"],
-          ["Hanyo-Denshi", "日本の行政システム", "約11,000"],
-          ["KRName", "韓国の人名異体字", "約2,200"],
+          ["Hanyo-Denshi", "日本の行政システム", "約13,000"],
+          ["KRName", "韓国の人名異体字", "36"],
         ]} />
         <p className="mt-3"><strong>Adobe-Japan1</strong> は最も広くサポートされているコレクションです。IVS シーケンスを Adobe-Japan1-7 文字コレクションの特定の CID（Character ID）番号にマッピングし、プロフェッショナルな日本語フォントがこれを実装しています。Adobe-Japan1 IVS 対応フォントは数千のグリフ変種をレンダリングできます。</p>
         <p className="mt-3"><strong>Moji_Joho</strong>（文字情報）は IPA（情報処理推進機構）が管理し、公式な政府文書や戸籍システムで使用される文字変種に焦点を当てています。</p>
@@ -235,21 +235,21 @@ function Ja() {
         <div className="mt-4"><TryItButton text={"辻\u{E0100}辻"}>辻の異体字を比較する</TryItButton></div>
       </Section>
 
-      <Section title="レコードホルダー: 邉とその47の異体字">
-        <p>邉（U+9089）は登録 IVS シーケンス数の最多記録を保持しています。Moji_Joho コレクションに約47の変種形式があり、この文字が数世紀にわたって日本の戸籍でどれほど多様に書かれてきたかを反映しています。</p>
-        <p className="mt-3">姓の「渡邉」（わたなべ）は日本で数十の異体字綴りがあることで悪名高い存在です。戸籍を管理する市区町村役場は各家庭の記録に使用された正確な変種を忠実に再現する必要があり、これが Moji_Joho コレクションがこれほど多くの字形を登録している理由です。</p>
-        <Table headers={["文字", "IVS 変種（Moji_Joho）", "代表的用途"]} rows={[
-          ["邉 U+9089", "約47", "渡邉 姓の変種"],
-          ["邊 U+908A", "約30", "渡邊 姓の変種"],
-          ["辺 U+8FBA", "約10", "渡辺 姓の変種"],
-          ["葛 U+845B", "約8", "地名（葛飾 等）"],
+      <Section title="レコードホルダー: 邉とその32の異体字">
+        <p>邉（U+9089）は登録 IVS シーケンス数の最多記録を保持しています。異体字セレクタは U+E0100〜U+E011F の 32 種類で、3 つのコレクションに合わせて 47 のシーケンスが登録されています（Adobe-Japan1 に 15、Hanyo-Denshi に 16、Moji_Joho に 16。後の 2 つは同じセレクタを共有しています）。この文字が数世紀にわたって日本の戸籍でどれほど多様に書かれてきたかを反映しています。</p>
+        <p className="mt-3">姓の「渡邉」（わたなべ）は日本で数十の異体字綴りがあることで悪名高い存在です。戸籍を管理する市区町村役場は各家庭の記録に使用された正確な変種を忠実に再現する必要があり、これが Hanyo-Denshi や Moji_Joho コレクションがこれほど多くの字形を登録している理由です。</p>
+        <Table headers={["文字", "IVS セレクタ数（全コレクション）", "代表的用途"]} rows={[
+          ["邉 U+9089", "32", "渡邉 姓の変種"],
+          ["邊 U+908A", "21", "渡邊 姓の変種"],
+          ["辺 U+8FBA", "3", "渡辺 姓の変種"],
+          ["葛 U+845B", "10", "地名（葛飾 等）"],
         ]} />
         <p className="mt-3">これは IVS が不可欠なケースです: IVS なしでは、日本の法律が保存を要求する法的に異なる名前の変種を政府システムが正確に記録することができません。</p>
         <CodeBlock>{`// 邉の異なる IVS:
 "邉"                    // デフォルトグリフ
 "邉\\u{E0100}"          // 異体字1（VS17）
 "邉\\u{E0101}"          // 異体字2（VS18）
-// ... 約47の登録変種まで
+// ... VS48（U+E011F）まで、全部で 32 種類
 
 // 各々は1書記素クラスタ:
 const seg = new Intl.Segmenter();
