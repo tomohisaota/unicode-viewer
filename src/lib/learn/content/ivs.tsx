@@ -115,7 +115,7 @@ Example:
           ["KRName", "Korean personal name variants", "36"],
         ]} />
         <p className="mt-3"><strong>Adobe-Japan1</strong> is the most widely supported collection. It maps IVS sequences to specific CID (Character ID) numbers in the Adobe-Japan1-7 character collection, which professional Japanese fonts implement. A font that supports Adobe-Japan1 IVS can render thousands of glyph variants.</p>
-        <p className="mt-3"><strong>Moji_Joho</strong> (文字情報) is maintained by Japan&apos;s Information-technology Promotion Agency (IPA) and focuses on character variants used in official government documents and the family register system (戸籍).</p>
+        <p className="mt-3"><strong>Moji_Joho</strong> (文字情報) comes from the Moji Jōhō Kiban project started by Japan&apos;s Information-technology Promotion Agency (IPA); since 2020 it has been maintained by the Character Information Technology Promotion Council (CITPC, 文字情報技術促進協議会). It focuses on character variants used in official government documents and the family register system (戸籍).</p>
       </Section>
 
       <Section title="Font Support: When IVS Actually Works">
@@ -214,7 +214,7 @@ function Ja() {
           ["KRName", "韓国の人名異体字", "36"],
         ]} />
         <p className="mt-3"><strong>Adobe-Japan1</strong> は最も広くサポートされているコレクションです。IVS シーケンスを Adobe-Japan1-7 文字コレクションの特定の CID（Character ID）番号にマッピングし、プロフェッショナルな日本語フォントがこれを実装しています。Adobe-Japan1 IVS 対応フォントは数千のグリフ変種をレンダリングできます。</p>
-        <p className="mt-3"><strong>Moji_Joho</strong>（文字情報）は IPA（情報処理推進機構）が管理し、公式な政府文書や戸籍システムで使用される文字変種に焦点を当てています。</p>
+        <p className="mt-3"><strong>Moji_Joho</strong>（文字情報）は IPA（情報処理推進機構）が始めた文字情報基盤整備事業の成果で、2020 年からは文字情報技術促進協議会が保守しています。公式な政府文書や戸籍システムで使用される文字変種に焦点を当てています。</p>
       </Section>
 
       <Section title="フォントサポート: IVS が実際に機能する条件">
