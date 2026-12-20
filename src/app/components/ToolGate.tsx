@@ -1,7 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import UnicodeViewer from "./UnicodeViewer";
+
+// Browser support never changes while the page is open, so there is nothing
+// to subscribe to.
+const subscribe = () => () => {};
 
 function checkBrowserSupport(): string | null {
   if (typeof Intl === "undefined" || !("Segmenter" in Intl)) {
@@ -22,14 +26,15 @@ function checkBrowserSupport(): string | null {
  * crawlers that do not execute JavaScript still get the page.
  */
 export default function ToolGate() {
-  const [ready, setReady] = useState(false);
-  const [unsupported, setUnsupported] = useState<string | null>(null);
-  useEffect(() => {
-    setUnsupported(checkBrowserSupport());
-    setReady(true);
-  }, []);
+  // undefined on the server and during hydration: render nothing until the
+  // check has run in the browser.
+  const unsupported = useSyncExternalStore(
+    subscribe,
+    checkBrowserSupport,
+    () => undefined,
+  );
 
-  if (!ready) return null;
+  if (unsupported === undefined) return null;
 
   if (unsupported) {
     return (

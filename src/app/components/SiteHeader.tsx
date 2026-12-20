@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLocale, useMessages } from "@/lib/i18n";
 import LanguageSwitch from "@/app/learn/components/LanguageSwitch";
 import ShareButton from "@/app/learn/components/ShareButton";
@@ -84,7 +85,7 @@ export default function SiteHeader({ currentPage, locale: forcedLocale }: Props)
       }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-2">
-        <a
+        <Link
           href="/"
           className="no-underline truncate"
           style={{ color: "var(--gray-900)" }}
@@ -95,7 +96,7 @@ export default function SiteHeader({ currentPage, locale: forcedLocale }: Props)
           >
             {t.siteTitle}
           </h1>
-        </a>
+        </Link>
 
         <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
           {currentPage === "learn" && <LanguageSwitch locale={locale} />}

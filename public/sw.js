@@ -1,6 +1,6 @@
 const CACHE_NAME = "unicode-viewer-v2";
 
-self.addEventListener("install", (e) => {
+self.addEventListener("install", () => {
   self.skipWaiting();
 });
 

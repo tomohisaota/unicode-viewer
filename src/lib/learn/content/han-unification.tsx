@@ -118,7 +118,7 @@ function En() {
           ["Extension H", "U+31350–323AF", "4,192", "2022", "Continued expansion"],
           ["Extension I", "U+2EBF0–2F7FF", "622", "2023", "CJK ideographs for personal names"],
         ]} />
-        <p className="mt-3">Extensions B and beyond live in the Supplementary Ideographic Plane (SIP), requiring surrogate pairs in UTF-16. This means <C>"𠀀".length</C> in JavaScript returns 2, not 1.</p>
+        <p className="mt-3">Extensions B and beyond live in the Supplementary Ideographic Plane (SIP), requiring surrogate pairs in UTF-16. This means <C>{'"𠀀".length'}</C> in JavaScript returns 2, not 1.</p>
       </Section>
 
       <Section title="The Controversy">

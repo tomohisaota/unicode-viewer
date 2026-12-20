@@ -34,7 +34,7 @@ function En() {
         ["KOI8-U", "Ukrainian", "Cyrillic (different order)"],
         ["ISO 8859-7", "Greek", "Α-Ω, α-ω, etc."],
       ]} />
-      <p className="mt-3">WHATWG treats <C>iso-8859-1</C> as <C>windows-1252</C>. Bytes 0x80-0x9F that are C1 controls in ISO 8859-1 become typographic characters (€, ", —) in Windows-1252.</p>
+      <p className="mt-3">WHATWG treats <C>iso-8859-1</C> as <C>windows-1252</C>. Bytes 0x80-0x9F that are C1 controls in ISO 8859-1 become typographic characters (€, “, —) in Windows-1252.</p>
       <div className="mt-4"><TryItButton text="café">Compare Western encodings</TryItButton></div>
     </Section>
     <Section title="East Asian Double-Byte Encodings">
@@ -82,7 +82,7 @@ function Ja() {
         ["Windows-1251", "キリル文字", "А-Я, а-я 等"],
         ["KOI8-U", "ウクライナ", "キリル文字（異なる配置）"],
       ]} />
-      <p className="mt-3">WHATWG は <C>iso-8859-1</C> を <C>windows-1252</C> として扱います。ISO 8859-1 で C1 制御文字の 0x80-0x9F が、Windows-1252 ではタイポグラフィ文字（€, ", —）になります。</p>
+      <p className="mt-3">WHATWG は <C>iso-8859-1</C> を <C>windows-1252</C> として扱います。ISO 8859-1 で C1 制御文字の 0x80-0x9F が、Windows-1252 ではタイポグラフィ文字（€, “, —）になります。</p>
       <div className="mt-4"><TryItButton text="café">西欧エンコーディングを比較</TryItButton></div>
     </Section>
     <Section title="東アジアのダブルバイト・エンコーディング">

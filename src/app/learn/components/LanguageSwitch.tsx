@@ -1,20 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+// The path does not change while this page is shown (each learn page is a
+// separate static page), so there is nothing to subscribe to.
+const subscribe = () => () => {};
+const getPath = () => window.location.pathname;
 
 export default function LanguageSwitch({ locale }: { locale: "en" | "ja" }) {
-  const [href, setHref] = useState(locale === "ja" ? "/learn" : "/ja/learn");
+  // null on the server and during hydration: link to the section top until
+  // the current path is known.
+  const path = useSyncExternalStore(subscribe, getPath, () => null);
 
-  useEffect(() => {
-    const path = window.location.pathname;
-    if (locale === "ja") {
-      // We're on /ja/learn[/...], link to equivalent EN URL
-      setHref(path.replace(/^\/ja/, "") || "/learn");
-    } else {
-      // We're on /learn[/...], link to equivalent JA URL
-      setHref(path.startsWith("/learn") ? `/ja${path}` : "/ja/learn");
-    }
-  }, [locale]);
+  let href: string;
+  if (path === null) {
+    href = locale === "ja" ? "/learn" : "/ja/learn";
+  } else if (locale === "ja") {
+    // We're on /ja/learn[/...], link to equivalent EN URL
+    href = path.replace(/^\/ja/, "") || "/learn";
+  } else {
+    // We're on /learn[/...], link to equivalent JA URL
+    href = path.startsWith("/learn") ? `/ja${path}` : "/ja/learn";
+  }
 
   // The flag and text describe the *target* language: where the button
   // takes you, not where you currently are.

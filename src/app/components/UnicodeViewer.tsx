@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect, useCallback, useRef } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { analyzeString, formatByte, formatUtf16 } from "@/lib/unicode";
 import { useLocale, useMessages } from "@/lib/i18n";
 import { getLegacyEncoding, LANGUAGE_ENCODINGS, getAutoGroups, detectScript } from "@/lib/encodings";
@@ -84,7 +84,7 @@ export default function UnicodeViewer() {
   const [convertCP, setConvertCP] = useState(true);
   const [convertEsc, setConvertEsc] = useState(true);
   const [mappingVariant, setMappingVariant] = useState<MappingVariant>("whatwg");
-  const [selected, setSelected] = useState<{
+  const [selectedState, setSelected] = useState<{
     section: string;
     index: number;
   } | null>(null);
@@ -175,14 +175,14 @@ export default function UnicodeViewer() {
     return result;
   }, [input, inputClusters, t, showNormalization]);
 
-  // When normalization comparison is off, auto-select the first cluster of the
-  // input section so the detail panel is always visible.
-  useEffect(() => {
-    if (showNormalization) return;
-    if (inputClusters.length === 0) return;
-    if (selected !== null) return;
-    setSelected({ section: "input", index: 0 });
-  }, [showNormalization, inputClusters.length, selected]);
+  // When normalization comparison is off and nothing is chosen, fall back to
+  // the first cluster of the input section so the detail panel is always
+  // visible. Derived during render rather than written back from an effect.
+  const selected =
+    selectedState ??
+    (!showNormalization && inputClusters.length > 0
+      ? { section: "input", index: 0 }
+      : null);
 
   return (
     <div className="w-full">
@@ -1737,26 +1737,3 @@ function SampleMenu({
   );
 }
 
-function Th({
-  children,
-  align,
-  width,
-}: {
-  children: React.ReactNode;
-  align?: "center" | "left";
-  width?: string;
-}) {
-  return (
-    <th
-      className="px-5 py-2 text-xs font-medium whitespace-nowrap"
-      style={{
-        textAlign: align || "left",
-        width,
-        color: "var(--gray-500)",
-        letterSpacing: "0.02em",
-      }}
-    >
-      {children}
-    </th>
-  );
-}

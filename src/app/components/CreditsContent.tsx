@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 type Locale = "en" | "ja";
 
 type Entry = {
@@ -294,13 +296,13 @@ export default function CreditsContent({ locale }: { locale: Locale }) {
         </section>
 
         <footer>
-          <a
+          <Link
             href="/"
             className="text-sm font-medium no-underline"
             style={{ color: "var(--accent-blue-text)" }}
           >
             {t.backToTool}
-          </a>
+          </Link>
         </footer>
       </main>
     </div>
